@@ -114,49 +114,53 @@ value=70000.0
 
 if st.button("Predict Churn"):
 
-
-# Convert the Streamlit Yes/No selections
-# into the 1/0 values used during model training
-    has_credit_card_value = 1 if has_credit_card == "Yes" else 0
-
-is_active_member_value = 1 if is_active_member == "Yes" else 0
-
-# Create a DataFrame for one customer
-customer_data = pd.DataFrame({
-    "CreditScore": [credit_score],
-    "Geography": [geography],
-    "Gender": [gender],
-    "Age": [age],
-    "Tenure": [tenure],
-    "Balance": [balance],
-    "NumOfProducts": [number_of_products],
-    "HasCrCard": [has_credit_card_value],
-    "IsActiveMember": [is_active_member_value],
-    "EstimatedSalary": [estimated_salary]
-})
-
-# Make the prediction
-prediction = model.predict(customer_data)[0]
-
-# Calculate the probability that the customer will leave
-churn_probability = model.predict_proba(
-    customer_data
-)[0][1]
-
-# Display the result
-st.subheader("Prediction Result")
-
-if prediction == 1:
-    st.error(
-        "⚠️ The customer is predicted to leave the bank."
-    )
-else:
-    st.success(
-        "✅ The customer is predicted to stay with the bank."
+    # Convert Yes/No into the 1/0 values
+    # used by the machine-learning model
+    has_credit_card_value = (
+        1 if has_credit_card == "Yes" else 0
     )
 
-st.write(
-    f"**Estimated churn probability:** "
-    f"{churn_probability:.2%}"
-)
+    is_active_member_value = (
+        1 if is_active_member == "Yes" else 0
+    )
 
+    # Create a DataFrame for the customer
+    customer_data = pd.DataFrame({
+        "CreditScore": [credit_score],
+        "Geography": [geography],
+        "Gender": [gender],
+        "Age": [age],
+        "Tenure": [tenure],
+        "Balance": [balance],
+        "NumOfProducts": [number_of_products],
+        "HasCrCard": [has_credit_card_value],
+        "IsActiveMember": [is_active_member_value],
+        "EstimatedSalary": [estimated_salary]
+    })
+
+    # Make the prediction
+    prediction = model.predict(customer_data)[0]
+
+    # Get the probability of churn
+    churn_probability = (
+        model.predict_proba(customer_data)[0][1]
+    )
+
+    # Display the result
+    st.subheader("Prediction Result")
+
+    if prediction == 1:
+        st.error(
+            "⚠️ The customer is predicted "
+            "to leave the bank."
+        )
+    else:
+        st.success(
+            "✅ The customer is predicted "
+            "to stay with the bank."
+        )
+
+    st.write(
+        f"**Estimated churn probability:** "
+        f"{churn_probability:.2%}"
+    )
