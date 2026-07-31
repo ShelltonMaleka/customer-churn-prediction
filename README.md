@@ -11,6 +11,9 @@ The model analyses customer information such as credit score, age, geography, ac
 
 The project includes a complete machine-learning pipeline, a saved trained model, and an interactive Streamlit web application.
 
+## Live Demo
+- **Try the application here:** [Customer Churn Predictor](https://customer-churn-prediction-malekas.streamlit.app/)
+
 ---
 
 ## Project Workflow
