@@ -15,7 +15,6 @@ The project includes a complete machine-learning pipeline, a saved trained model
 
 ## Project Workflow
 
-```text
 Customer Churn Dataset
           ↓
 Data Cleaning
@@ -35,7 +34,7 @@ Best Model Selection
 Save Model Using Joblib
           ↓
 Streamlit Web Application
-```
+
 
 ---
 
@@ -45,13 +44,11 @@ The dataset contains information about **10,000 bank customers**.
 
 The target variable is:
 
-```text
 Exited
 
 0 → Customer stayed with the bank
 
 1 → Customer left the bank
-```
 
 The model uses the following features:
 
@@ -96,25 +93,24 @@ The project uses Scikit-learn's `Pipeline` and `ColumnTransformer`.
 
 Numerical features are processed using:
 
-```python
+python
 StandardScaler()
-```
 
 ### Categorical Features
 
 Categorical features are processed using:
 
-```python
+python
 OneHotEncoder(
     handle_unknown="ignore"
 )
-```
+
 
 The preprocessing steps and machine-learning model are combined into one pipeline.
 
 This ensures that new customer data is processed in the same way as the training data.
 
----
+
 
 ## Models Compared
 
@@ -138,16 +134,15 @@ The model with the highest F1-score was selected as the best model.
 
 ## Project Structure
 
-```text
 churn-pipeline/
 │
-├── app.py
-├── customer_churn_pipeline.joblib
-├── Churn_Modelling (1).csv
-├── customer_churn_notebook.ipynb
-├── requirements.txt
-└── README.md
-```
+├──> app.py
+├──> customer_churn_pipeline.joblib
+├──> Churn_Modelling .csv
+├──> customer_churn_notebook.ipynb
+├──> requirements.txt
+└──> README.md
+
 
 ---
 
@@ -155,33 +150,29 @@ churn-pipeline/
 
 ### 1. Clone the repository
 
-```bash
 git clone YOUR_GITHUB_REPOSITORY_LINK
-```
+
 
 ### 2. Open the project folder
 
-```bash
 cd churn-pipeline
-```
 
 ### 3. Install the required libraries
 
-```bash
 pip install -r requirements.txt
-```
+
 
 ### 4. Run the Streamlit application
 
-```bash
+
 streamlit run app.py
-```
+
 
 If Streamlit is not recognised, run:
 
-```bash
+
 python -m streamlit run app.py
-```
+
 
 The application should open in your browser.
 
@@ -213,13 +204,13 @@ After clicking **Predict Churn**, the application displays:
 
 The model produces:
 
-```text
+
 Prediction: Customer is likely to stay
 
 or
 
 Prediction: Customer is likely to leave
-```
+
 
 It also provides an estimated churn probability.
 
