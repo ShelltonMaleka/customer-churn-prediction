@@ -146,7 +146,7 @@ churn-pipeline/
 │
 ├── app.py
 ├── customer_churn_pipeline.joblib
-├── Churn_Modelling (1).csv
+├── Churn_Modelling.csv
 ├── customer_churn_notebook.ipynb
 ├── requirements.txt
 └── README.md
